@@ -1,0 +1,29 @@
+# config.yaml
+file_path: './data/Capstone_data.csv'   # Update with your actual filename
+target_column: 'Optimal_Price'
+
+categorical_features:
+  - 'Season'
+  - 'Product_Category'
+
+numerical_features:
+  - 'Average_Competitor_Price'
+  - 'Distance_to_City_Centre_Shopping_Landmarks'
+  - 'Total_Modes'
+
+binary_mode_features:
+  - 'Mode_Bus'
+  - 'Mode_Grab'
+  - 'Mode_Metro'
+  - 'Mode_Taxi'
+
+dropped_features:
+  - 'Historical_Price'
+  - 'Special_Events'
+  - 'Stock_Levels'
+  - 'Customer_Ratings'
+  - 'Sales_Volume'
+
+test_size: 0.2
+val_size: 0.5
+random_state: 42
