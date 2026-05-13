@@ -1,4 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
 myprojectenv/
+
+# Jupyter
 .ipynb_checkpoints/
+
+# Local/editor files
+.env
+.DS_Store
+Thumbs.db
 Z/
-/src/__pycache__/
+
+# Model/runtime artifacts
+catboost_info/
+*.cbm
+*.pkl
+*.joblib
+
+# Generated prediction outputs
+data/*predictions*.csv

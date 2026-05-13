@@ -1,29 +1,81 @@
-# config.yaml
-file_path: './data/Capstone_data.csv'   # Update with your actual filename
-target_column: 'Optimal_Price'
+# Final EDA dataset and target
+file_path: "./data/group_capstone_data.csv"
+target_column: "Optimal_Price"
+prediction_output_path: "./data/hybrid_catboost_quantile_predictions.csv"
+
+# Reproduce the notebook split: 80% train, then the remaining 20% split evenly.
+test_size: 0.2
+validation_test_split: 0.5
+random_state: 42
+
+# Set to false, or run `python main.py --no-gpu`, on machines without CUDA/GPU LightGBM.
+use_gpu: true
+gpu_device: 0
+early_stopping_rounds: 50
+catboost_verbose: 100
 
 categorical_features:
-  - 'Season'
-  - 'Product_Category'
+  - "Season"
+  - "Special_Events"
+  - "Transportation_Route_Options"
+  - "Booking_Channel"
+  - "Customer_Segment"
+  - "Stock_Levels"
+  - "Product_Category"
+  - "Room_Type"
+  - "Is_Weekend"
+  - "Is_Holiday"
 
 numerical_features:
-  - 'Average_Competitor_Price'
-  - 'Distance_to_City_Centre_Shopping_Landmarks'
-  - 'Total_Modes'
+  - "Week_of_Year"
+  - "Sales_Volume"
+  - "Customer_Ratings"
+  - "Historical_Price"
+  - "Average_Competitor_Price"
+  - "Total_Modes"
+  - "Distance_to_City_Centre"
+  - "Day_of_Week"
+  - "Month"
+  - "Lead_Time"
+  - "Avg_Temperature"
+  - "Occupancy_Rate"
+  - "Price_Differential"
+  - "Event_Intensity"
+  - "Price_Ratio"
+  - "Demand_Proxy"
+  - "Lagged_Price"
 
-binary_mode_features:
-  - 'Mode_Bus'
-  - 'Mode_Grab'
-  - 'Mode_Metro'
-  - 'Mode_Taxi'
+catboost_params:
+  iterations: 500
+  depth: 6
+  learning_rate: 0.05
+  l2_leaf_reg: 1
 
-dropped_features:
-  - 'Historical_Price'
-  - 'Special_Events'
-  - 'Stock_Levels'
-  - 'Customer_Ratings'
-  - 'Sales_Volume'
+lightgbm_params:
+  n_estimators: 1000
+  learning_rate: 0.01
+  max_depth: 7
+  num_leaves: 31
 
-test_size: 0.2
-val_size: 0.5
-random_state: 42
+xgboost_params:
+  objective: "reg:squarederror"
+  n_estimators: 100
+  learning_rate: 0.1
+  max_depth: 5
+
+quantiles:
+  - 0.1
+  - 0.5
+  - 0.9
+
+quantile_lightgbm_params:
+  n_estimators: 500
+  learning_rate: 0.01
+  num_leaves: 70
+  max_depth: 5
+  min_child_samples: 10
+  feature_fraction: 0.8
+  bagging_freq: 5
+  bagging_fraction: 1.0
+  lambda_l1: 1
+  lambda_l2: 1
